@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <title>NOVA · Curated by Muhammad Taqveem ulhaq</title>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <!-- World-Class Favicon -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='bgGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%230a0a14'/%3E%3Cstop offset='100%25' style='stop-color:%231a1a2e'/%3E%3C/linearGradient%3E%3ClinearGradient id='ringGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23a855f7'/%3E%3Cstop offset='50%25' style='stop-color:%2306b6d4'/%3E%3Cstop offset='100%25' style='stop-color:%23a855f7'/%3E%3C/linearGradient%3E%3Cfilter id='glow' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='3' result='blur'/%3E%3CfeMerge%3E%3CfeMergeNode in='blur'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23bgGrad)'/%3E%3Ccircle cx='50' cy='50' r='38' fill='none' stroke='url(%23ringGrad)' stroke-width='2.5' stroke-dasharray='8 6'/%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='rgba(255,255,255,0.04)' stroke-width='1'/%3E%3Cpath d='M35 72 L35 28 L50 52 L65 28 L65 72 L50 48 Z' fill='url(%23ringGrad)' filter='url(%23glow)' opacity='0.95'/%3E%3Ccircle cx='50' cy='50' r='6' fill='%23ffffff' opacity='0.8' filter='url(%23glow)'/%3E%3C/svg%3E" type="image/svg+xml" />
+    <link rel="stylesheet" href="./Style.css">
+</head>
+<body>
+
+    <!-- CURSOR RING ONLY (Clean & Smooth) -->
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- HEADER -->
+    <header class="app-toolbar">
+        <div class="brand">
+            <h1>NOVA</h1>
+            <span class="subtitle">
+                <i class="fas fa-asterisk"></i> Curated by <strong>Muhammad Taqveem ulhaq</strong>
+            </span>
+        </div>
+        <div class="toolbar-controls">
+            <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon" id="themeIcon"></i></button>
+            <div class="toggle-wrapper">
+                <i class="fas fa-th"></i>
+                <label class="switch">
+                    <input type="checkbox" id="viewToggle" />
+                    <span class="slider-toggle"></span>
+                </label>
+                <i class="fas fa-grip-lines"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- CATEGORIES (All Working) -->
+    <div class="category-strip" id="categoryStrip">
+        <button class="cat-pill active" data-query="nature wallpaper"><i class="fas fa-tree"></i> Nature</button>
+        <button class="cat-pill" data-query="city skyline"><i class="fas fa-city"></i> City</button>
+        <button class="cat-pill" data-query="wildlife animals"><i class="fas fa-paw"></i> Animals</button>
+        <button class="cat-pill" data-query="portrait people"><i class="fas fa-user"></i> People</button>
+        <button class="cat-pill" data-query="technology ai"><i class="fas fa-microchip"></i> Tech</button>
+        <button class="cat-pill" data-query="supercar sport"><i class="fas fa-car"></i> Cars</button>
+        <button class="cat-pill" data-query="dark moody"><i class="fas fa-moon"></i> Dark</button>
+        <button class="cat-pill" data-query="hacker cyberpunk"><i class="fas fa-user-secret"></i> Hackers</button>
+        <button class="cat-pill" data-query="basketball nba action"><i class="fas fa-basketball"></i> Basketball</button>
+        <button class="cat-pill" data-query="football soccer stadium"><i class="fas fa-futbol"></i> Football</button>
+        <button class="cat-pill" data-query="cricket ipl action"><i class="fas fa-baseball"></i> Cricket</button>
+        <button class="cat-pill" data-query="cyber security firewall"><i class="fas fa-shield-halved"></i> Tech & Cyber</button>
+        <button class="cat-pill" data-query="urdu calligraphy"><i class="fas fa-feather"></i> Sad Poetry</button>
+        <button class="cat-pill" data-query="motivational success"><i class="fas fa-bolt"></i> Motivational</button>
+        <button class="cat-pill" data-query="food delicious"><i class="fas fa-utensils"></i> Food</button>
+        <button class="cat-pill" data-query="travel adventure"><i class="fas fa-plane"></i> Travel</button>
+        <button class="cat-pill" data-query="fashion style"><i class="fas fa-tshirt"></i> Fashion</button>
+    </div>
+
+    <!-- GALLERY -->
+    <div class="gallery-wrapper" id="galleryWrapper">
+        <main class="gallery-masonry" id="galleryContainer"></main>
+    </div>
+    <div class="load-more-area">
+        <div id="loadTrigger">Scroll to explore more...</div>
+        <button class="btn-load-more" id="loadMoreBtn">Load More</button>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+        <div class="lb-toolbar">
+            <span class="lb-counter" id="lbCounter">1 / 10</span>
+        </div>
+        <div class="lb-actions">
+            <button id="downloadLbBtn" title="Download 4K"><i class="fas fa-download"></i></button>
+            <button id="shareBtn" title="Share"><i class="fas fa-share-alt"></i></button>
+            <button id="closeLb" title="Close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="lb-main" id="lbContainer">
+            <div class="lb-control left" id="prevLb"><i class="fas fa-chevron-left"></i></div>
+            <img id="lbImage" src="" alt="Full view" draggable="false" />
+            <div class="lb-control right" id="nextLb"><i class="fas fa-chevron-right"></i></div>
+        </div>
+        <div class="lb-info" id="lbInfo">
+            <div><strong id="lbTitle">Title</strong> · <span id="lbAuthor">Artist</span></div>
+            <div class="stat"><i class="fas fa-heart" style="color: #ef4444;"></i> <span id="lbLikes">0</span></div>
+            <div class="stat"><i class="fas fa-download" style="color: var(--accent-cyan);"></i> <span id="lbDownloads">0</span></div>
+        </div>
+        <div class="thumb-strip" id="thumbStrip"></div>
+    </div>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+        <div>
+            Crafted with <span class="heart">❤</span> by <strong>Muhammad Taqveem ulhaq</strong>
+            <span style="margin: 0 8px;">·</span> <i class="fas fa-code"></i> Frontend Developer
+        </div>
+        <div class="tagline">"Crafted with precision & passion for CodeAlpha — Powered by Pixabay 4K API"</div>
+        <div style="margin-top: 10px; font-size: 0.65rem; opacity: 0.6;">&copy; 2026 All Rights Reserved</div>
+    </footer>
+
+    <script src="./Script.js"></script>
+
+</body>
+</html>
